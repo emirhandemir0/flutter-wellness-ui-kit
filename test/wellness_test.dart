@@ -25,7 +25,7 @@ void main() {
     expect(find.text('Günlük Hareket & Sağlık Özeti'), findsOneWidget);
     expect(find.text('+17°'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Esneme'));
+    await tester.tap(find.text('Esneme'));
     await tester.pumpAndSettle();
     expect(find.text('Masa Başı Boyun & Omuz Esneme'), findsOneWidget);
     expect(find.text('Tek Ayak Denge Pratiği'), findsNothing);
