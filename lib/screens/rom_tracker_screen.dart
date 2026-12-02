@@ -39,7 +39,7 @@ class _RomTrackerScreenState extends State<RomTrackerScreen> {
                 ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
-                  value: _selectedJoint,
+                  initialValue: _selectedJoint,
                   decoration: const InputDecoration(
                     labelText: 'Eklem / Hareket',
                     border: OutlineInputBorder(),
