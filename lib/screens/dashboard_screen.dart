@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/wellness_models.dart';
 
-class DashboardScreen extends StatelessWidget {
+class DashboardScreen extends StatefulWidget {
   const DashboardScreen({
     super.key,
     required this.sessions,
@@ -12,10 +12,24 @@ class DashboardScreen extends StatelessWidget {
   final List<RomEntry> romEntries;
 
   @override
+  State<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends State<DashboardScreen> {
+  String _selectedCategory = 'Tümü';
+
+  static const _categories = ['Tümü', 'Mobilite', 'Esneme', 'Denge'];
+
+  @override
   Widget build(BuildContext context) {
-    final avgScore = RomProgressCalculator.averageFormScore(sessions);
-    final completion = RomProgressCalculator.weeklyCompletionRate(sessions);
-    final romDelta = RomProgressCalculator.improvementDelta(romEntries);
+    final avgScore = RomProgressCalculator.averageFormScore(widget.sessions);
+    final completion = RomProgressCalculator.weeklyCompletionRate(widget.sessions);
+    final romDelta = RomProgressCalculator.improvementDelta(widget.romEntries);
+    final statusLabel = RomProgressCalculator.summaryLabel(widget.sessions);
+
+    final filtered = _selectedCategory == 'Tümü'
+        ? widget.sessions
+        : widget.sessions.where((s) => s.category == _selectedCategory).toList();
 
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -27,12 +41,25 @@ class DashboardScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'Günlük Hareket & Sağlık Özeti',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: const Color(0xFF1A5276),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Günlük Hareket & Sağlık Özeti',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: const Color(0xFF1A5276),
+                          ),
+                    ),
+                    Text(
+                      statusLabel,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF1A5276),
                       ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 12),
                 Row(
@@ -65,7 +92,19 @@ class DashboardScreen extends StatelessWidget {
               ),
         ),
         const SizedBox(height: 8),
-        for (final session in sessions)
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final cat in _categories)
+              ChoiceChip(
+                label: Text(cat),
+                selected: _selectedCategory == cat,
+                onSelected: (_) => setState(() => _selectedCategory = cat),
+              ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        for (final session in filtered)
           Card(
             child: ListTile(
               leading: Icon(

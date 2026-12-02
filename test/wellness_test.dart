@@ -16,13 +16,19 @@ void main() {
     expect(RomProgressCalculator.improvementDelta(roms), 25.0);
     expect(RomProgressCalculator.averageFormScore(sessions), 85.0);
     expect(RomProgressCalculator.weeklyCompletionRate(sessions), 50.0);
+    expect(RomProgressCalculator.summaryLabel(sessions), 'İyi Gidişat');
   });
 
-  testWidgets('WellnessApp renders dashboard and switches to ROM Takip and Rehber tabs', (tester) async {
+  testWidgets('WellnessApp renders dashboard, filters sessions, and switches tabs', (tester) async {
     await tester.pumpWidget(const WellnessApp());
 
     expect(find.text('Günlük Hareket & Sağlık Özeti'), findsOneWidget);
     expect(find.text('+17°'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Esneme'));
+    await tester.pumpAndSettle();
+    expect(find.text('Masa Başı Boyun & Omuz Esneme'), findsOneWidget);
+    expect(find.text('Tek Ayak Denge Pratiği'), findsNothing);
 
     await tester.tap(find.text('ROM Takip'));
     await tester.pumpAndSettle();

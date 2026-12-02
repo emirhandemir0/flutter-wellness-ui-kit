@@ -45,4 +45,11 @@ class RomProgressCalculator {
     final done = sessions.where((s) => s.completed).length;
     return (done / sessions.length) * 100.0;
   }
+
+  static String summaryLabel(List<ExerciseSession> sessions) {
+    final rate = weeklyCompletionRate(sessions);
+    if (rate >= 80) return 'Harika İlerleme';
+    if (rate >= 50) return 'İyi Gidişat';
+    return 'Başlangıç Aşaması';
+  }
 }
